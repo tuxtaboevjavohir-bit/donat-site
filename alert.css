@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:wght@700;900&family=Press+Start+2P&family=Unbounded:wght@500;700;800&family=Russo+One&family=Comfortaa:wght@600;700&family=Manrope:wght@600;800&family=Rubik:wght@500;700;800&subset=cyrillic&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:wght@700;900&family=Press+Start+2P&family=Unbounded:wght@500;700;800&family=Russo+One&family=Comfortaa:wght@600;700&family=Manrope:wght@600;800&family=Rubik:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&subset=cyrillic&display=swap');
 /* Общие стили плашки и виджетов: темы t-<id>. Используется overlay.html и панелью (предпросмотр). */
 .al,.w{--c1:#ff4d5e;--c2:#ff8a3d;--bg:linear-gradient(160deg,rgba(18,18,26,.94),rgba(10,10,16,.96));--bd:linear-gradient(120deg,var(--c1),var(--c2));--bw:3px;--r:26px;--tx:#fff;--sg:linear-gradient(120deg,#fff,color-mix(in srgb,var(--c2) 60%,#fff));--hl:radial-gradient(120% 80% at 50% -20%,color-mix(in srgb,var(--c1) 35%,transparent),transparent 60%);--sh:0 18px 50px rgba(0,0,0,.45),0 0 60px color-mix(in srgb,var(--c1) 40%,transparent);--tf:var(--f,'Rubik'),system-ui,sans-serif;color:var(--tx);font-family:var(--tf)}
 .al{position:relative;width:100%;max-width:620px;border-radius:var(--r);padding:var(--bw);background:var(--bd);box-shadow:var(--sh);transform:translateY(50px) scale(.92);opacity:0;transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .35s}
@@ -189,3 +189,112 @@
 .w.fc-w.fs-matrix{--bg:linear-gradient(#020a04,#020a04);--bd:linear-gradient(120deg,#00ff6a,#0a7a35,#00ff6a);--tx:#6bff9c;--r:6px;--ff:'Courier New',monospace;box-shadow:0 0 24px rgba(0,255,106,.4)}
 .w.fc-w.fs-matrix .fc-row{border-top-color:rgba(0,255,106,.3)}
 @keyframes fcfire{0%,100%{box-shadow:0 0 24px rgba(255,90,0,.45)}50%{box-shadow:0 0 46px rgba(255,170,0,.75)}}
+
+/* ===== Анимированные плашки (слои создаёт AlertFX в alert.js) ===== */
+.t-rain{--f:'Oswald';--c1:#2fd07f;--c2:#c6f39a;--bg:linear-gradient(165deg,#0d4530,#062419);--bd:linear-gradient(#8fe3ae,#8fe3ae);--r:14px;--hl:none;--tx:#effff4;--sg:linear-gradient(#fff,#c6f39a)}
+.t-pig{--f:'Comfortaa';--c1:#f0507f;--c2:#ff9dbb;--bg:linear-gradient(#fff5f0,#ffe3ea);--bd:linear-gradient(#f77fa3,#f77fa3);--r:34px;--hl:none;--tx:#5b1533;--sg:linear-gradient(#e2336a,#b61d51)}
+.t-vault{--f:'Playfair Display';--c1:#f6d365;--c2:#c08a25;--bg:radial-gradient(90% 120% at 50% 45%,#5a3c08,#1c1204 75%);--bd:linear-gradient(160deg,#aeb6c2,#4b525e 45%,#8b94a2);--r:16px;--hl:none;--tx:#fff6d8;--sg:linear-gradient(180deg,#fffbe0,#f6cf5a 60%,#d99a22)}
+.t-van{--f:'Russo One';--c1:#14161b;--c2:#4a505d;--bg:linear-gradient(#ffcd36,#f7b40a);--bd:linear-gradient(#14161b,#14161b);--r:14px;--hl:none;--tx:#14161b;--sg:linear-gradient(#14161b,#14161b)}
+.t-atm{--f:'JetBrains Mono';--c1:#1d8f55;--c2:#1b1d22;--bg:linear-gradient(#fdfcf7,#f3f1e8);--bd:linear-gradient(#d8d5c6,#d8d5c6);--r:8px;--hl:none;--tx:#1b1d22;--sg:linear-gradient(#1b1d22,#1b1d22)}
+.w.t-pig .track,.w.t-van .track,.w.t-atm .track{background:rgba(0,0,0,.12)}.w.t-pig .row,.w.t-van .row,.w.t-atm .row{border-top-color:rgba(0,0,0,.12)}.w.t-van .rk,.w.t-atm .rk{color:#fff}
+.al.fx{padding:0;background:none;box-shadow:none;border-radius:0;transform:none;opacity:1;transition:none}
+.al.fx.out{transform:none;opacity:0;transition:opacity .22s ease .48s}
+.fx .fx-m{position:relative}.fx .fx-b,.fx .fx-f{position:absolute;inset:0;pointer-events:none}.fx .fx-f{z-index:3}.fx .in-box{z-index:1;border-radius:var(--r)}
+.fx .in-box:before{display:none}.fx .sum{font-size:calc(60px*var(--fs,1));animation:none;white-space:nowrap}.fx .who{overflow-wrap:anywhere}
+.fx i,.fx u,.fx b,.fx em{font-style:normal;text-decoration:none}
+/* купюра и монета */
+.fx .fn{position:absolute;width:112px;height:54px;margin-left:-20px;display:block;will-change:transform}
+.fx .fn u{display:grid;place-items:center;width:100%;height:100%;border-radius:5px;background:linear-gradient(115deg,#a9ecbd,#5fc98a 55%,#86dca4);box-shadow:inset 0 0 0 3px #eafff0,inset 0 0 0 5px #2c8a58,0 4px 8px rgba(0,30,15,.3)}
+.fx .fn b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eafff0;color:#1b6b42;font:800 20px/1 Rubik,system-ui,sans-serif;box-shadow:0 0 0 2px #2c8a58}
+.fx .fc{position:absolute;width:50px;height:50px;left:50%;top:0;margin-left:-25px;display:block;will-change:transform}
+.fx .fc u{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#fff0a8,#f6c235 50%,#d08e14);box-shadow:inset 0 0 0 3px #b87a0c,inset 0 0 0 6px #ffdf70}
+.fx .fc b{color:#8a5806;font:800 25px/1 Rubik,system-ui,sans-serif}.fx.lc .fn b{font-size:12px}.fx.lc .fc b{font-size:15px}
+@keyframes fxFlip{0%{transform:rotateX(0) rotateZ(-14deg)}50%{transform:rotateX(180deg) rotateZ(12deg)}100%{transform:rotateX(360deg) rotateZ(-14deg)}}
+@keyframes fxCoin{0%{transform:scaleX(1)}50%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+/* 1. Денежный дождь */
+.al.t-rain .fx-m{padding-top:46px}
+.al.t-rain .in-box{padding:24px 70px 28px;box-shadow:inset 0 0 0 4px #8fe3ae,inset 0 0 0 9px #0b3a28,inset 0 0 0 11px rgba(143,227,174,.55),0 16px 36px rgba(0,0,0,.45);background:repeating-radial-gradient(circle at 12% 50%,rgba(143,227,174,.13) 0 1.5px,transparent 1.5px 9px),repeating-radial-gradient(circle at 88% 50%,rgba(143,227,174,.13) 0 1.5px,transparent 1.5px 9px),var(--bg);transform-origin:50% 100%;animation:fxLand .8s both}
+@keyframes fxLand{0%{transform:translateY(-520px) rotate(-7deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}52%{transform:none;animation-timing-function:ease-out}64%{transform:scale(1.05,.86)}80%{transform:scale(.985,1.04)}100%{transform:none}}
+.al.t-rain .cr{position:absolute!important;font:800 26px/1 Rubik,system-ui,sans-serif;color:#8fe3ae}.al.t-rain .cr.ca{left:24px;top:24px}.al.t-rain .cr.cb{right:24px;bottom:24px;transform:rotate(180deg)}
+.al.t-rain .sum{font-size:calc(70px*var(--fs,1));font-weight:700;letter-spacing:.5px}.al.t-rain .who{font-weight:500}
+.al.t-rain .fall{top:-70px;opacity:0;animation:fxFall var(--t) linear var(--d) both}.al.t-rain .fall.loop{animation-iteration-count:infinite}
+.al.t-rain .fall u{animation:fxFlip var(--q) linear infinite}
+@keyframes fxFall{0%{opacity:1;transform:translate(0,-520px) scale(var(--s))}50%{transform:translate(var(--sw),-110px) scale(var(--s))}92%{opacity:1}100%{opacity:0;transform:translate(0,330px) scale(var(--s))}}
+.al.t-rain .pile{margin:0;animation:fxPile .5s cubic-bezier(.4,0,.7,1) var(--d) both}
+@keyframes fxPile{0%{opacity:0;transform:translate(40px,-260px) rotate(120deg)}20%{opacity:1}75%{transform:translate(0,4px) rotate(var(--rt))}88%{transform:translateY(-5px) rotate(var(--rt))}100%{opacity:1;transform:rotate(var(--rt))}}
+.al.t-rain.out .fx-m{animation:fxSink .6s cubic-bezier(.6,0,1,.6) both}@keyframes fxSink{to{transform:translateY(420px) rotate(5deg)}}
+/* 2. Копилка */
+.al.t-pig .fx-m{padding-top:136px}
+.al.t-pig .in-box{border:5px solid #f77fa3;box-shadow:0 8px 0 #d94a76,0 22px 34px rgba(70,10,35,.35);animation:fxRise .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fxRise{0%{transform:translateY(90px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.al.t-pig .who{font-weight:700;opacity:1}.al.t-pig .amsg{font-weight:600}.al.t-pig .sum{font:800 calc(62px*var(--fs,1))/1.15 'Unbounded',Comfortaa,sans-serif;font-size:calc(52px*var(--fs,1))}.al.t-pig .sum.tk{animation:fxTick .24s ease-out}
+@keyframes fxTick{0%{transform:scale(1.16)}100%{transform:none}}
+.al.t-pig .fx-b{z-index:2}.al.t-pig .pig{position:absolute;left:50%;top:0;margin-left:-105px;width:210px;height:150px;z-index:2;animation:fxHopIn .5s cubic-bezier(.2,1.4,.5,1) .05s both}
+.al.t-pig .pigs{display:block;overflow:visible;transform-origin:50% 96%;animation:fxGulp .26s ease-out .72s 5,fxJoy .5s ease-in-out 2.1s 3}
+@keyframes fxHopIn{0%{transform:translateX(-420px) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fxGulp{0%{transform:none}35%{transform:scale(1.1,.84)}70%{transform:scale(.96,1.06)}100%{transform:none}}
+@keyframes fxJoy{0%,100%{transform:none}15%{transform:scale(1.06,.92)}50%{transform:translateY(-24px) rotate(-5deg)}85%{transform:scale(1.06,.92)}}
+.al.t-pig .pg-tail{transform-origin:30px 78px;animation:fxWag .3s ease-in-out infinite alternate}@keyframes fxWag{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.al.t-pig .pg-joy{opacity:0;animation:fxOn 0s 2s forwards}.al.t-pig .pg-eye{animation:fxOff 0s 2s forwards}@keyframes fxOn{to{opacity:1}}@keyframes fxOff{to{opacity:0}}
+.al.t-pig .dropc{z-index:1;animation:fxDropc .34s cubic-bezier(.5,0,.9,.7) var(--d) both}.al.t-pig .dropc u{animation:fxCoin .22s linear infinite}
+@keyframes fxDropc{0%{transform:translate(var(--x),-330px);opacity:1}88%{transform:translate(-2px,8px);opacity:1}100%{transform:translate(-2px,34px);opacity:0}}
+.al.t-pig.out .pig{animation:fxRunOff .55s cubic-bezier(.6,0,.9,.5) both}.al.t-pig.out .in-box{animation:fxShr .4s ease-in .25s both}
+@keyframes fxRunOff{0%{transform:none}25%{transform:translate(-20px,0) rotate(-8deg)}100%{transform:translate(620px,-90px) rotate(20deg);opacity:0}}@keyframes fxShr{to{transform:scale(.7);opacity:0}}
+/* 3. Сейф */
+.al.t-vault .fx-m{margin:0 44px;animation:fxVin .4s cubic-bezier(.2,1.3,.4,1) both}@keyframes fxVin{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.al.t-vault .in-box{min-height:186px;display:flex;flex-direction:column;justify-content:center;border:9px solid #737c8a;border-color:#a7b0bd #5c6471 #4b525e #8b94a2;box-shadow:inset 0 0 0 2px #1c1204,inset 0 0 40px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.5)}
+.al.t-vault .in-box>.who,.al.t-vault .in-box>.sum,.al.t-vault .in-box>.amsg{animation:fxGlow .5s cubic-bezier(.2,1.5,.4,1) 1.3s both}@keyframes fxGlow{0%{transform:scale(.5)}100%{transform:none}}
+.al.t-vault .sum{font-weight:900;font-variant-numeric:lining-nums;font-size:calc(58px*var(--fs,1))}.al.t-vault .who{font-weight:700;opacity:1}
+.al.t-vault .rays{position:absolute!important;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(255,214,102,.2) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);animation:spin 26s linear infinite}
+.al.t-vault .fx-f{perspective:1300px}
+.al.t-vault .dr{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);background:linear-gradient(100deg,#7b8594,#c5ccd6 30%,#8f99a8 52%,#b5bdc9 75%,#6f7887);box-shadow:inset 0 0 0 3px #555d6a,inset 0 0 0 12px rgba(255,255,255,.14),inset 0 0 0 14px rgba(40,46,56,.4);backface-visibility:hidden}
+.al.t-vault .dr.l{left:5px;border-radius:10px 0 0 10px;transform-origin:0 50%;z-index:2;animation:fxDl .75s cubic-bezier(.5,0,.3,1) 1.12s both}.al.t-vault .dr.r{right:5px;border-radius:0 10px 10px 0;transform-origin:100% 50%;animation:fxDr .75s cubic-bezier(.5,0,.3,1) 1.12s both}
+@keyframes fxDl{0%{transform:none}100%{transform:rotateY(-91deg)}}@keyframes fxDr{0%{transform:none}100%{transform:rotateY(91deg)}}
+@keyframes fxDlc{0%{transform:rotateY(-91deg)}100%{transform:none}}@keyframes fxDrc{0%{transform:rotateY(91deg)}100%{transform:none}}
+.al.t-vault .dr s{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f5,#5a6270 75%)}
+.al.t-vault .dr s:nth-of-type(1){left:20px;top:20px}.al.t-vault .dr s:nth-of-type(2){right:20px;top:20px}.al.t-vault .dr s:nth-of-type(3){left:20px;bottom:20px}.al.t-vault .dr s:nth-of-type(4){right:20px;bottom:20px}.al.t-vault .dr s:nth-of-type(5){left:50%;top:20px}.al.t-vault .dr s:nth-of-type(6){left:50%;bottom:20px}
+.al.t-vault .helm{position:absolute;right:-70px;top:50%;width:140px;height:140px;margin-top:-70px;animation:fxHelm .85s cubic-bezier(.6,0,.25,1) .28s both}.al.t-vault .helm svg{display:block}
+@keyframes fxHelm{0%{transform:rotate(0)}18%{transform:rotate(-40deg)}100%{transform:rotate(500deg)}}
+.al.t-vault .seam{position:absolute;left:50%;top:6px;bottom:6px;width:26px;margin-left:-13px;background:linear-gradient(90deg,transparent,#fff6c9,transparent);opacity:0;animation:fxSeam .65s ease-out 1.06s}
+@keyframes fxSeam{0%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(17)}}
+.al.t-vault .burst{top:50%;z-index:4;animation:fxBurst 1.15s linear var(--d) both}.al.t-vault .burst u{animation:fxCoin .4s linear infinite}
+@keyframes fxBurst{0%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.1,.7,.5,1)}6%{opacity:1}42%{transform:translate(calc(var(--x)*.6),var(--h)) scale(var(--s));animation-timing-function:cubic-bezier(.5,0,.9,.6)}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--e)) scale(var(--s))}}
+.al.t-vault.out .dr.l{animation:fxDlc .42s cubic-bezier(.6,0,.8,.6) both}.al.t-vault.out .dr.r{animation:fxDrc .42s cubic-bezier(.6,0,.8,.6) both}
+/* 4. Инкассация */
+.al.t-van .fx-m{padding:20px 126px 36px 0;transform-origin:88% 100%;animation:fxVan 1.45s both}
+@keyframes fxVan{0%{transform:translateX(calc(-1*max(50vw,500px) - 360px));animation-timing-function:cubic-bezier(.2,.55,.4,1)}68%{transform:translateX(0) rotate(0)}78%{transform:translateX(10px) rotate(2.2deg)}90%{transform:translateX(-3px) rotate(-.8deg)}100%{transform:none}}
+.al.t-van .in-box{min-height:176px;display:flex;flex-direction:column;justify-content:center;padding:26px 22px 32px;border:4px solid #14161b;border-radius:12px 4px 4px 12px;box-shadow:inset 0 4px 0 rgba(255,255,255,.45);animation:fxIdle .16s linear 1.5s infinite alternate}
+.al.t-van .in-box:after{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;background:repeating-linear-gradient(-45deg,#14161b 0 13px,transparent 13px 26px)}
+.al.t-van .bar{bottom:13px;background:#14161b}.al.t-van .who{font-weight:400;opacity:1}.al.t-van .who b{font-weight:400}.al.t-van .sum{font-weight:400}.al.t-van .amsg{font:600 22px/1.25 Rubik,system-ui,sans-serif}
+@keyframes fxIdle{to{transform:translateY(-1.5px)}}
+.al.t-van .fx-f{z-index:2}.al.t-van .cab{position:absolute;right:0;bottom:36px;animation:fxIdle .16s linear 1.5s infinite alternate}
+.al.t-van .chas{position:absolute;left:14px;right:8px;bottom:24px;height:18px;background:#14161b;border-radius:4px}
+.al.t-van .whl{position:absolute;bottom:0;width:64px;height:64px;animation:fxWhl 1.02s cubic-bezier(.2,.55,.4,1) both}.al.t-van .whl svg{display:block}.al.t-van .w1{left:44px}.al.t-van .w2{left:118px}.al.t-van .w3{right:36px}
+@keyframes fxWhl{from{transform:rotate(-1500deg)}to{transform:none}}
+.al.t-van .bcn{position:absolute;right:84px;bottom:180px;width:26px;height:16px;border-radius:9px 9px 2px 2px;background:#ff8a1f}.al.t-van .bcn:after{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.85),transparent 65%);animation:fxBcn .5s ease-in-out infinite alternate}@keyframes fxBcn{from{opacity:0}to{opacity:1}}
+.al.t-van .beam{position:absolute;right:-150px;bottom:62px;width:160px;height:66px;background:linear-gradient(90deg,rgba(255,243,191,.75),transparent);clip-path:polygon(0 35%,100% 0,100% 100%,0 65%)}
+.al.t-van .pf{position:absolute;bottom:-4px;width:44px;height:44px;border-radius:50%;background:#e9e4d8;opacity:0;animation:fxPuff .75s ease-out .86s}.al.t-van .p1{left:20px}.al.t-van .p2{left:96px;animation-delay:.93s}.al.t-van .p3{right:80px;animation-delay:.98s}
+@keyframes fxPuff{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:translate(-50px,-26px) scale(1.5)}}
+.al.t-van .toss{left:10px;top:30px;margin:0;animation:fxToss 1.25s linear var(--d) both}.al.t-van .toss u{animation:fxFlip var(--q) linear infinite}
+@keyframes fxToss{0%{opacity:0;transform:scale(.3);animation-timing-function:cubic-bezier(.1,.7,.5,1)}8%{opacity:1}40%{transform:translate(calc(var(--x)*.5),var(--h)) scale(var(--s));animation-timing-function:cubic-bezier(.5,0,.8,.7)}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--e)) scale(var(--s))}}
+.al.t-van.out .fx-m{animation:fxVout .68s cubic-bezier(.6,0,.9,.6) both}.al.t-van.out .whl{animation:fxWout .68s cubic-bezier(.6,0,.9,.6) both}.al.t-van.out{transition-delay:.6s;transition-duration:.1s}
+@keyframes fxVout{0%{transform:none}18%{transform:translateX(-14px) rotate(-2deg)}100%{transform:translateX(calc(max(50vw,500px) + 360px))}}@keyframes fxWout{to{transform:rotate(1200deg)}}
+/* 5. Банкомат */
+.al.t-atm .fx-m{width:min(100%,500px);margin:0 auto}
+.al.t-atm .slot{position:relative;z-index:2;height:46px;border-radius:14px;background:linear-gradient(#4a515e,#23272f);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 10px 18px rgba(0,0,0,.4);animation:fxSl .35s cubic-bezier(.2,1.4,.4,1) both}
+.al.t-atm .slot:before{content:"";position:absolute;left:18px;right:18px;bottom:9px;height:11px;border-radius:6px;background:#08090b}
+.al.t-atm .slot i{position:absolute;right:22px;top:9px;width:46px;height:8px;border-radius:4px;background:#3dffa0;animation:fxLed .22s steps(2) 8 both}
+@keyframes fxSl{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}@keyframes fxLed{0%{opacity:1}50%,99%{opacity:.15}100%{opacity:1}}
+.al.t-atm .clip{overflow:hidden;margin:-15px 30px 0;padding:0 0 4px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));transform-origin:50% 0;animation:fxSway 2.4s ease-in-out 1.6s infinite alternate}
+@keyframes fxSway{from{transform:perspective(900px) rotateX(0)}to{transform:perspective(900px) rotateX(-9deg)}}
+.al.t-atm .in-box{border-radius:0;padding:26px 24px 34px;-webkit-mask:conic-gradient(from -45deg at 50% 100%,transparent,#000 1deg 89deg,transparent 90deg) 50% 0/18px 100%;mask:conic-gradient(from -45deg at 50% 100%,transparent,#000 1deg 89deg,transparent 90deg) 50% 0/18px 100%;animation:fxPrint 1.15s steps(13) .3s both}
+@keyframes fxPrint{from{transform:translateY(-102%)}to{transform:none}}
+.al.t-atm .rh{font-size:17px;font-weight:700;padding-bottom:12px;margin-bottom:12px;border-bottom:3px dashed #b9b6a8}
+.al.t-atm .who{font-size:20px;font-weight:500;opacity:1}.al.t-atm .sum{font-weight:800;font-size:calc(54px*var(--fs,1));letter-spacing:-2px}.al.t-atm .amsg{font-size:19px}
+.al.t-atm .bcd{height:34px;margin:16px auto 0;width:78%;background:repeating-linear-gradient(90deg,#1b1d22 0 3px,transparent 3px 5px,#1b1d22 5px 6px,transparent 6px 10px,#1b1d22 10px 14px,transparent 14px 17px)}
+.al.t-atm .bar{bottom:12px;height:4px;background:#1d8f55}
+.al.t-atm .stmp{position:absolute;right:48px;bottom:42px;z-index:4;padding:7px 13px;border:4px solid #1d8f55;border-radius:9px;color:#1d8f55;background:rgba(250,249,242,.94);font:800 21px/1 var(--tf);transform:rotate(11deg);animation:fxStamp .3s cubic-bezier(.5,0,.9,.6) 1.6s both}
+@keyframes fxStamp{0%{opacity:0;transform:rotate(-14deg) scale(3.2)}40%{opacity:1}80%{transform:rotate(11deg) scale(.9)}100%{opacity:1;transform:rotate(11deg)}}
+.al.t-atm.out .clip,.al.t-atm.out .stmp{animation:fxTear .6s cubic-bezier(.5,0,.9,.6) both}@keyframes fxTear{0%{transform:none}20%{transform:translateY(16px) rotate(-4deg)}100%{transform:translateY(460px) rotate(16deg)}}
+/* предпросмотр в панели */
+.tcard .vp.fxv{height:184px}.tcard .vp.fxv .al.fx{left:50%;top:50%;transform:translate(-50%,-50%) scale(.42);transform-origin:50% 50%}

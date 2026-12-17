@@ -56,6 +56,7 @@ button{font:inherit;cursor:pointer}
 .tcard{position:relative;border:2px solid var(--ln);border-radius:18px;padding:8px;background:var(--in);cursor:pointer;text-align:left;color:var(--tx);transition:border-color .15s,transform .15s}.tcard:hover{transform:translateY(-2px)}.tcard.on{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .tcard .vp{height:132px;border-radius:12px;overflow:hidden;position:relative;background:radial-gradient(circle at 15% 20%,#4b3a9e,transparent 55%),radial-gradient(circle at 85% 85%,#0e7490,transparent 55%),#14141e}
 .tcard .vp .al{position:absolute;left:8px;top:8px;width:620px;max-width:none;transform:scale(.56);transform-origin:0 0;opacity:1;transition:none}.tcard .vp .bar{display:none}
+.tgh{grid-column:1/-1;margin:6px 0 0;font-size:16px}
 .tcard .tn{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800;padding:0 4px}
 .tg2{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:rgba(53,208,127,.16);color:var(--ok)}.tg2.pro{background:rgba(255,170,0,.18);color:#e8a100}.tg2.max{background:linear-gradient(120deg,#a78bfa,#22d3ee);color:#fff}
 .tcard.lk .vp:after{content:"🔒";position:absolute;right:8px;top:6px;font-size:18px;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 7px}
@@ -272,9 +273,14 @@ function renderCovers(){var g=$('tcv');if(!g||!M.covers)return;var f=M.plan.f,h=
   h+='<button type="button" class="tcard'+(t.id===curCover?' on':'')+(ok?'':' lk')+'" data-cv="'+t.id+'"><div class="vp tv">'+TopCover.render(t.id,SAMP,1201,M.cfg.cur||'₸',M.cfg.lang||'ru')+'</div><div class="tn"><span>'+esc(t.name)+'</span><span class="tg2 '+t.tier+'">'+(t.tier==='free'?'Бесплатно':t.tier==='pro'?'Pro':'Max')+'</span></div></button>'});
  var sg=h+curCover+JSON.stringify(f);if(g.getAttribute('data-sig')!==sg){g.setAttribute('data-sig',sg);g.innerHTML=h}}
 function renderThemes(){var g=$('tg');if(!g||!M.themes)return;var f=M.plan.f,h='';
- M.themes.forEach(function(t){var ok=t.tier==='free'||(t.tier==='pro'&&f.design)||(t.tier==='max'&&f.design2);
-  h+='<button type="button" class="tcard'+(t.id===curTheme?' on':'')+(ok?'':' lk')+'" data-th="'+t.id+'"><div class="vp"><div class="al in t-'+t.id+'" style="--f:\''+t.font+'\'"><div class="in-box"><div class="who"><b>Айдос К.</b> задонатил(а)</div><div class="sum">1 000 ₸</div><div class="amsg">Привет, стример!</div></div></div></div><div class="tn"><span>'+esc(t.name)+'</span><span class="tg2 '+t.tier+'">'+(t.tier==='free'?'Бесплатно':t.tier==='pro'?'Pro':'Max')+'</span></div></button>'});
- if(g.getAttribute('data-sig')!==h+curTheme+JSON.stringify(f)){g.setAttribute('data-sig',h+curTheme+JSON.stringify(f));g.innerHTML=h}}
+ var fxs=M.themes.filter(function(t){return t.fx}),grp=0;fxs.concat(M.themes.filter(function(t){return !t.fx})).forEach(function(t){var ok=t.tier==='free'||(t.tier==='pro'&&f.design)||(t.tier==='max'&&f.design2);
+  if(t.fx&&!grp){grp=1;h+='<h4 class="tgh">С анимацией</h4>'}else if(!t.fx&&grp===1){grp=2;h+='<h4 class="tgh">Обычные</h4>'}
+  h+='<button type="button" class="tcard'+(t.id===curTheme?' on':'')+(ok?'':' lk')+'" data-th="'+t.id+'"><div class="vp'+(t.fx?' fxv" data-fx="'+t.id:'')+'"><div class="al in t-'+t.id+'" style="--f:\''+t.font+'\'"><div class="in-box"><div class="who"><b>Айдос К.</b> задонатил(а)</div><div class="sum">1 000 ₸</div><div class="amsg">Привет, стример!</div></div></div></div><div class="tn"><span>'+esc(t.name)+'</span><span class="tg2 '+t.tier+'">'+(t.tier==='free'?'Бесплатно':t.tier==='pro'?'Pro':'Max')+'</span></div></button>'});
+ if(g.getAttribute('data-sig')!==h+curTheme+JSON.stringify(f)){g.setAttribute('data-sig',h+curTheme+JSON.stringify(f));g.innerHTML=h;playFx()}}
+/* предпросмотр анимированных плашек: проигрывается по кругу, пока вкладка открыта */
+var FXSRC={};
+function playFx(){var g=$('tg');if(!g||!window.AlertFX)return;[].forEach.call(g.querySelectorAll('[data-fx]'),function(v){var id=v.getAttribute('data-fx');if(!FXSRC[id])FXSRC[id]=v.innerHTML;v.innerHTML=FXSRC[id];AlertFX.dress(v.firstChild,id,{cur:'₸',lang:'ru',amount:1000})})}
+setInterval(function(){var g=$('tg');if(!g||document.hidden||!g.offsetParent||matchMedia('(prefers-reduced-motion:reduce)').matches)return;playFx()},6500);
 var VOICES=[];
 function fillVoices(sel){var e=$('ttsVoice');if(!e)return;try{VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[]}catch(x){}
  var h='<option value="">Авто (по языку)</option>';VOICES.slice().sort(function(a,b){return (a.lang===b.lang?0:a.lang<b.lang?-1:1)||a.name.localeCompare(b.name)}).forEach(function(v){h+='<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>'});
